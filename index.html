@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.E.A.L. Holdings — Investor Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-hero: clamp(2.5rem, 1rem + 5vw, 6rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem; --radius-2xl: 1.5rem; --radius-full: 9999px;
+
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* DARK THEME (default) */
+[data-theme="dark"], :root {
+  --color-bg: #0a0908;
+  --color-surface: #111009;
+  --color-surface-2: #161410;
+  --color-surface-3: #1e1b15;
+  --color-surface-offset: #23201a;
+  --color-divider: #2a2720;
+  --color-border: #333028;
+  --color-text: #e8e5de;
+  --color-text-muted: #8a8780;
+  --color-text-faint: #5a5750;
+  --color-text-inverse: #0a0908;
+  --color-primary: #c9a227;
+  --color-primary-hover: #e3b82e;
+  --color-primary-active: #f5ca3a;
+  --color-primary-dim: rgba(201,162,39,0.15);
+  --color-primary-glow: rgba(201,162,39,0.25);
+  --color-accent: #4f98a3;
+  --color-accent-dim: rgba(79,152,163,0.15);
+  --color-success: #6daa45;
+  --color-success-dim: rgba(109,170,69,0.15);
+  --color-error: #dd6974;
+  --color-error-dim: rgba(221,105,116,0.15);
+  --color-orange: #e88c35;
+  --color-orange-dim: rgba(232,140,53,0.15);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px rgba(201,162,39,0.12);
+}
+
+[data-theme="light"] {
+  --color-bg: #f7f5ef;
+  --color-surface: #faf8f2;
+  --color-surface-2: #fdfcf8;
+  --color-surface-3: #f3f0e8;
+  --color-surface-offset: #ede9de;
+  --color-divider: #ddd9ce;
+  --color-border: #d0ccbf;
+  --color-text: #1a1812;
+  --color-text-muted: #6b6860;
+  --color-text-faint: #a09e98;
+  --color-text-inverse: #f7f5ef;
+  --color-primary: #9a7a18;
+  --color-primary-hover: #b08c1c;
+  --color-primary-active: #c89e22;
+  --color-primary-dim: rgba(154,122,24,0.12);
+  --color-primary-glow: rgba(154,122,24,0.2);
+  --color-accent: #01696f;
+  --color-accent-dim: rgba(1,105,111,0.1);
+  --color-success: #437a22;
+  --color-success-dim: rgba(67,122,34,0.1);
+  --color-error: #a12c3c;
+  --color-error-dim: rgba(161,44,60,0.1);
+  --color-orange: #c45d0a;
+  --color-orange-dim: rgba(196,93,10,0.1);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.1);
+  --shadow-glow: 0 0 40px rgba(154,122,24,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; scroll-padding-top: 80px; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+img { display:block; max-width:100%; }
+ul[role=list], ol[role=list] { list-style: none; }
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }
+p { text-wrap: pretty; max-width: 72ch; }
+a { color: inherit; text-decoration: none; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-full); }
+
+/* ═══════════════════════════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════════════════════════ */
+.bg-noise {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+.bg-glow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% -10%, rgba(201,162,39,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 30% at 90% 80%, rgba(79,152,163,0.08) 0%, transparent 50%);
+}
+
+/* ═══════════════════════════════════════════════════
+   TOP NAV
+═══════════════════════════════════════════════════ */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px;
+  background: rgba(10,9,8,0.85);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid var(--color-divider);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-6);
+  transition: background var(--transition-interactive);
+}
+[data-theme="light"] .topnav { background: rgba(247,245,239,0.9); }
+.nav-logo {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+}
+.nav-logo svg { color: var(--color-primary); }
+.nav-badge {
+  font-family: var(--font-body);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-primary-dim);
+  border: 1px solid rgba(201,162,39,0.3);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+.nav-links {
+  display: flex; align-items: center; gap: var(--space-1);
+}
+.nav-link {
+  font-size: var(--text-sm); font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  transition: color var(--transition-interactive), background var(--transition-interactive);
+}
+.nav-link:hover, .nav-link.active { color: var(--color-text); background: var(--color-surface-3); }
+.nav-link.active { color: var(--color-primary); }
+.nav-actions { display: flex; align-items: center; gap: var(--space-2); }
+.btn-ghost {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted);
+  transition: color var(--transition-interactive), background var(--transition-interactive);
+}
+.btn-ghost:hover { color: var(--color-text); background: var(--color-surface-3); }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm); font-weight: 600;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  border: none;
+  transition: background var(--transition-interactive), transform var(--transition-interactive), box-shadow var(--transition-interactive);
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); box-shadow: 0 4px 20px var(--color-primary-glow); }
+.btn-primary:active { transform: translateY(0); }
+.hamburger { display: none; }
+
+/* ═══════════════════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════════════════ */
+.app {
+  position: relative; z-index: 1;
+  padding-top: 64px;
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTIONS (each page section)
+═══════════════════════════════════════════════════ */
+.section { display: none; min-height: calc(100dvh - 64px); }
+.section.active { display: block; animation: fadeInSection 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes fadeInSection { from { opacity: 0; } to { opacity: 1; } }
+
+/* ═══════════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════════ */
+.hero {
+  min-height: calc(100dvh - 64px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: var(--space-16) var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-primary-dim);
+  border: 1px solid rgba(201,162,39,0.25);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-6);
+  animation: pulse-border 3s ease-in-out infinite;
+}
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,162,39,0); }
+  50% { box-shadow: 0 0 0 4px rgba(201,162,39,0.1); }
+}
+.hero-title {
+  font-size: var(--text-hero);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, var(--color-text) 0%, var(--color-primary) 60%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+  letter-spacing: -0.01em;
+}
+.hero-tagline {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  max-width: 580px;
+  margin: 0 auto var(--space-10);
+  line-height: 1.7;
+}
+.hero-ctas { display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; margin-bottom: var(--space-12); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-sm); font-weight: 600;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-interactive);
+  cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-dim); }
+
+.hero-stats {
+  display: flex; gap: var(--space-8); flex-wrap: wrap; justify-content: center;
+}
+.hero-stat { text-align: center; }
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-primary);
+  display: block;
+  line-height: 1;
+  margin-bottom: var(--space-1);
+}
+.hero-stat-label {
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600;
+}
+.hero-divider {
+  width: 1px; height: 40px; background: var(--color-divider);
+  align-self: center;
+}
+.hero-scroll-hint {
+  position: absolute; bottom: var(--space-8);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  color: var(--color-text-faint); font-size: var(--text-xs);
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* ═══════════════════════════════════════════════════
+   CONTENT SECTIONS
+═══════════════════════════════════════════════════ */
+.content-section {
+  max-width: 1200px; margin: 0 auto;
+  padding: var(--space-12) var(--space-6);
+}
+.section-header {
+  margin-bottom: var(--space-10);
+}
+.section-eyebrow {
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--color-primary); margin-bottom: var(--space-3);
+}
+.section-title {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: var(--space-4);
+}
+.section-desc {
+  font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.7;
+}
+
+/* CARDS */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  transition: border-color var(--transition-interactive), box-shadow var(--transition-interactive), transform var(--transition-interactive);
+}
+.card:hover {
+  border-color: rgba(201,162,39,0.3);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(201,162,39,0.1);
+  transform: translateY(-2px);
+}
+.card-gold {
+  border-color: rgba(201,162,39,0.3);
+  background: linear-gradient(135deg, var(--color-surface) 0%, rgba(201,162,39,0.04) 100%);
+}
+
+/* GRID */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px,100%), 1fr)); gap: var(--space-6); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px,100%), 1fr)); gap: var(--space-5); }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%), 1fr)); gap: var(--space-4); }
+
+/* ═══════════════════════════════════════════════════
+   OVERVIEW / EXEC SUMMARY
+═══════════════════════════════════════════════════ */
+.overview-banner {
+  background: linear-gradient(135deg, rgba(201,162,39,0.08) 0%, rgba(79,152,163,0.05) 100%);
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10);
+  margin-bottom: var(--space-8);
+  position: relative; overflow: hidden;
+}
+.overview-banner::before {
+  content: 'R.E.A.L.';
+  position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 12rem; font-weight: 700; letter-spacing: -0.05em;
+  color: rgba(201,162,39,0.03);
+  pointer-events: none; user-select: none;
+  line-height: 1;
+}
+.overview-kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+.kpi-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  text-align: center;
+}
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-primary);
+  display: block; line-height: 1; margin-bottom: var(--space-2);
+}
+.kpi-label { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* PILLARS */
+.pillar-item {
+  display: flex; align-items: flex-start; gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-interactive);
+}
+.pillar-item:hover { background: var(--color-surface-3); }
+.pillar-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: var(--color-primary-dim);
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: var(--radius-lg);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary);
+}
+.pillar-num {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  color: var(--color-primary-dim); font-weight: 700;
+}
+.pillar-name { font-weight: 600; font-size: var(--text-sm); margin-bottom: var(--space-1); }
+.pillar-desc { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.5; }
+
+/* ═══════════════════════════════════════════════════
+   PORTFOLIO SECTION
+═══════════════════════════════════════════════════ */
+.portfolio-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--transition-interactive);
+  cursor: pointer;
+}
+.portfolio-card:hover { border-color: rgba(201,162,39,0.4); box-shadow: var(--shadow-lg), 0 0 0 1px rgba(201,162,39,0.1); transform: translateY(-3px); }
+.portfolio-card-header {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-divider);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.portfolio-sector {
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: var(--radius-full);
+}
+.sector-healthcare { color: #6daa45; background: rgba(109,170,69,0.15); }
+.sector-tech { color: #4f98a3; background: rgba(79,152,163,0.15); }
+.sector-commerce { color: #e88c35; background: rgba(232,140,53,0.15); }
+.sector-media { color: #dd6974; background: rgba(221,105,116,0.15); }
+.sector-realestate { color: #c9a227; background: rgba(201,162,39,0.15); }
+.sector-spirits { color: #bb8b3d; background: rgba(187,139,61,0.15); }
+.portfolio-card-body { padding: var(--space-5) var(--space-6); }
+.portfolio-card-title { font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-2); }
+.portfolio-card-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; margin-bottom: var(--space-4); }
+.portfolio-card-metrics { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+.portfolio-metric { font-size: var(--text-xs); color: var(--color-text-muted); }
+.portfolio-metric span { color: var(--color-primary); font-weight: 700; }
+.portfolio-card-footer {
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-surface-3);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.revenue-pill {
+  font-size: var(--text-xs); font-weight: 700;
+  color: var(--color-success); background: var(--color-success-dim);
+  padding: 3px 10px; border-radius: var(--radius-full);
+}
+
+/* ═══════════════════════════════════════════════════
+   FINANCIALS SECTION
+═══════════════════════════════════════════════════ */
+.revenue-table {
+  width: 100%; border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.revenue-table th {
+  text-align: left; padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-divider);
+}
+.revenue-table td {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+  vertical-align: middle;
+}
+.revenue-table tr:hover td { background: var(--color-surface-3); }
+.revenue-table tr:last-child td { border-bottom: none; }
+.revenue-bar-wrap { width: 100%; height: 6px; background: var(--color-surface-offset); border-radius: var(--radius-full); overflow: hidden; }
+.revenue-bar { height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--color-accent)); border-radius: var(--radius-full); transition: width 1s cubic-bezier(0.16,1,0.3,1); }
+.year-tag {
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.05em;
+  padding: 3px 10px; border-radius: var(--radius-full);
+}
+.y1 { color: var(--color-accent); background: var(--color-accent-dim); }
+.y2 { color: var(--color-orange); background: var(--color-orange-dim); }
+.y3 { color: var(--color-primary); background: var(--color-primary-dim); }
+.y10 { color: #e88c35; background: rgba(232,140,53,0.15); }
+
+.margin-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+.margin-item:last-child { border-bottom: none; }
+.margin-bar-wrap { width: 120px; height: 8px; background: var(--color-surface-offset); border-radius: var(--radius-full); overflow: hidden; }
+.margin-bar { height: 100%; background: linear-gradient(90deg, var(--color-success), var(--color-primary)); border-radius: var(--radius-full); }
+.margin-pct { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-primary); font-weight: 700; }
+
+/* ═══════════════════════════════════════════════════
+   ROI / RETURNS
+═══════════════════════════════════════════════════ */
+.returns-timeline {
+  position: relative;
+  padding-left: var(--space-8);
+}
+.returns-timeline::before {
+  content: '';
+  position: absolute; left: 16px; top: 24px; bottom: 24px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-accent), transparent);
+}
+.returns-item {
+  position: relative; margin-bottom: var(--space-6);
+}
+.returns-item::before {
+  content: '';
+  position: absolute; left: calc(-1 * var(--space-8) + 8px); top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--color-primary);
+  border: 3px solid var(--color-bg);
+  box-shadow: 0 0 0 2px var(--color-primary);
+  transition: transform 0.3s;
+}
+.returns-item:hover::before { transform: translateY(-50%) scale(1.3); }
+.returns-content {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: border-color var(--transition-interactive);
+}
+.returns-content:hover { border-color: rgba(201,162,39,0.3); }
+.returns-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); flex-wrap: wrap; gap: var(--space-2); }
+.returns-period { font-size: var(--text-xs); font-weight: 700; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.08em; }
+.returns-multiple {
+  font-family: var(--font-display);
+  font-size: var(--text-xl); color: var(--color-primary);
+  line-height: 1;
+}
+.returns-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
+.returns-value { font-weight: 700; color: var(--color-text); }
+
+/* ═══════════════════════════════════════════════════
+   TERM SHEET SECTION
+═══════════════════════════════════════════════════ */
+.term-toggle-group {
+  display: flex; gap: var(--space-2); margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+}
+.term-toggle {
+  font-size: var(--text-sm); font-weight: 600;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  transition: all var(--transition-interactive);
+  cursor: pointer;
+  background: var(--color-surface);
+}
+.term-toggle:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.term-toggle.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: 0 4px 15px var(--color-primary-glow);
+}
+
+.term-panel { display: none; }
+.term-panel.active { display: block; animation: fadeInSection 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+
+.term-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: var(--space-6);
+}
+.term-card-header {
+  padding: var(--space-5) var(--space-6);
+  background: linear-gradient(135deg, rgba(201,162,39,0.08), transparent);
+  border-bottom: 1px solid var(--color-divider);
+  display: flex; align-items: center; gap: var(--space-3);
+}
+.term-card-title { font-family: var(--font-display); font-size: var(--text-lg); }
+.term-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-divider);
+}
+.term-row:last-child { border-bottom: none; }
+.term-label { font-size: var(--text-sm); color: var(--color-text-muted); flex: 1; }
+.term-value { font-size: var(--text-sm); font-weight: 600; text-align: right; flex: 1; max-width: 280px; }
+.term-highlight { color: var(--color-primary); }
+.term-value-block {
+  background: var(--color-primary-dim);
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+}
+
+/* SLIDER */
+.slider-group { margin-bottom: var(--space-8); }
+.slider-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.slider-label { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); }
+.slider-value { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-primary); }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 6px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-full); outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--color-primary);
+  border: 3px solid var(--color-bg);
+  box-shadow: 0 0 0 2px var(--color-primary), 0 4px 8px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+.scenario-output {
+  background: linear-gradient(135deg, rgba(201,162,39,0.06), rgba(79,152,163,0.04));
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  text-align: center;
+}
+.scenario-return {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 1;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: var(--space-2);
+}
+.scenario-label { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-6); }
+.scenario-breakdown { display: flex; gap: var(--space-6); justify-content: center; flex-wrap: wrap; }
+.scenario-item { text-align: center; }
+.scenario-item-val { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-primary); display: block; }
+.scenario-item-lbl { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+
+/* CAP TABLE */
+.cap-table { width: 100%; }
+.cap-row {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+.cap-row:last-child { border-bottom: none; }
+.cap-avatar {
+  width: 40px; height: 40px; border-radius: var(--radius-full); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: var(--text-base); font-weight: 700;
+}
+.cap-name { font-weight: 600; font-size: var(--text-sm); margin-bottom: 2px; }
+.cap-role { font-size: var(--text-xs); color: var(--color-text-muted); }
+.cap-equity { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-primary); margin-left: auto; }
+.cap-bar-wrap { width: 100px; height: 6px; background: var(--color-surface-offset); border-radius: var(--radius-full); overflow: hidden; flex-shrink: 0; }
+.cap-bar { height: 100%; border-radius: var(--radius-full); }
+
+/* ═══════════════════════════════════════════════════
+   GRANTS SECTION
+═══════════════════════════════════════════════════ */
+.grant-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: all var(--transition-interactive);
+}
+.grant-item:hover { border-color: rgba(201,162,39,0.3); transform: translateX(4px); }
+.grant-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+.grant-name { font-weight: 700; font-size: var(--text-sm); margin-bottom: 3px; }
+.grant-nofo { font-size: var(--text-xs); color: var(--color-text-faint); font-family: monospace; }
+.grant-amount { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-primary); text-align: right; flex-shrink: 0; }
+.grant-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); }
+.grant-deadline { font-size: var(--text-xs); color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-1); }
+.grant-score {
+  font-size: var(--text-xs); font-weight: 700;
+  padding: 2px 8px; border-radius: var(--radius-full);
+}
+.score-high { color: var(--color-success); background: var(--color-success-dim); }
+.score-urgent { color: var(--color-error); background: var(--color-error-dim); }
+.grant-pool-bar { height: 3px; background: var(--color-divider); border-radius: var(--radius-full); margin-top: var(--space-3); overflow: hidden; }
+.grant-pool-fill { height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--color-accent)); border-radius: var(--radius-full); }
+
+/* ═══════════════════════════════════════════════════
+   TEAM SECTION
+═══════════════════════════════════════════════════ */
+.team-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  text-align: center;
+  transition: all var(--transition-interactive);
+}
+.team-card:hover { border-color: rgba(201,162,39,0.3); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.team-avatar {
+  width: 80px; height: 80px; border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary-dim), var(--color-accent-dim));
+  border: 2px solid rgba(201,162,39,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: var(--text-xl);
+  color: var(--color-primary);
+  margin: 0 auto var(--space-4);
+}
+.team-name { font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-1); }
+.team-title { font-size: var(--text-xs); color: var(--color-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-3); }
+.team-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════════════
+   MOAT SECTION
+═══════════════════════════════════════════════════ */
+.moat-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  position: relative; overflow: hidden;
+}
+.moat-item::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  opacity: 0;
+  transition: opacity var(--transition-interactive);
+}
+.moat-item:hover::after { opacity: 1; }
+.moat-number {
+  font-family: var(--font-display);
+  font-size: 5rem; font-weight: 700;
+  color: rgba(201,162,39,0.06);
+  position: absolute; right: var(--space-4); top: var(--space-2);
+  line-height: 1; pointer-events: none;
+}
+.moat-icon-wrap {
+  width: 48px; height: 48px; border-radius: var(--radius-lg);
+  background: var(--color-primary-dim);
+  border: 1px solid rgba(201,162,39,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+.moat-title { font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-3); }
+.moat-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
+.moat-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--color-primary); background: var(--color-primary-dim);
+  padding: 2px 8px; border-radius: var(--radius-full);
+  margin-top: var(--space-3);
+}
+
+/* ═══════════════════════════════════════════════════
+   COMPARISON TABLE
+═══════════════════════════════════════════════════ */
+.comp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-sm); }
+.comp-table th {
+  padding: var(--space-4); text-align: center;
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  border-bottom: 2px solid var(--color-divider);
+}
+.comp-table th.highlight-col { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.comp-table td { padding: var(--space-3) var(--space-4); text-align: center; border-bottom: 1px solid var(--color-divider); }
+.comp-table td.label-col { text-align: left; color: var(--color-text-muted); font-weight: 600; }
+.comp-table td.highlight-col { background: rgba(201,162,39,0.05); color: var(--color-text); font-weight: 600; }
+.comp-table tr:last-child td { border-bottom: none; }
+.check { color: var(--color-success); }
+.cross { color: var(--color-error); }
+.strong-num { color: var(--color-primary); font-weight: 700; font-family: var(--font-display); }
+
+/* ═══════════════════════════════════════════════════
+   CHART CONTAINER
+═══════════════════════════════════════════════════ */
+.chart-container {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.chart-title { font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-4); }
+.chart-wrap { position: relative; height: 280px; }
+
+/* ═══════════════════════════════════════════════════
+   ALERT BOX
+═══════════════════════════════════════════════════ */
+.alert {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm); line-height: 1.6;
+  display: flex; gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.alert-gold { background: var(--color-primary-dim); border: 1px solid rgba(201,162,39,0.25); color: var(--color-text); }
+.alert-icon { color: var(--color-primary); flex-shrink: 0; margin-top: 1px; }
+.alert-title { font-weight: 700; margin-bottom: var(--space-1); }
+
+/* ═══════════════════════════════════════════════════
+   FOUNDER NOTE
+═══════════════════════════════════════════════════ */
+.founder-note {
+  background: linear-gradient(135deg, rgba(201,162,39,0.06), rgba(79,152,163,0.04));
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10);
+  position: relative; overflow: hidden;
+}
+.founder-note::before {
+  content: '"';
+  position: absolute; left: var(--space-6); top: 0;
+  font-family: var(--font-display); font-size: 12rem; line-height: 0.8;
+  color: rgba(201,162,39,0.06);
+  pointer-events: none;
+}
+.founder-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-xl);
+  line-height: 1.4;
+  margin-bottom: var(--space-6);
+  position: relative; z-index: 1;
+}
+.founder-sig {
+  display: flex; align-items: center; gap: var(--space-4);
+}
+.founder-sig-avatar {
+  width: 56px; height: 56px; border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: var(--text-lg);
+  color: #0a0908; font-weight: 700;
+}
+.founder-sig-name { font-weight: 700; font-size: var(--text-base); }
+.founder-sig-title { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ═══════════════════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu {
+    position: fixed; inset: 64px 0 0 0; z-index: 99;
+    background: var(--color-surface);
+    padding: var(--space-6);
+    display: flex; flex-direction: column; gap: var(--space-2);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-nav-link {
+    padding: var(--space-4); border-radius: var(--radius-lg);
+    font-size: var(--text-base); font-weight: 500;
+    color: var(--color-text-muted);
+    transition: all var(--transition-interactive);
+  }
+  .mobile-nav-link:hover, .mobile-nav-link.active { background: var(--color-surface-3); color: var(--color-primary); }
+  .hero-stats { gap: var(--space-4); }
+  .hero-divider { display: none; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .term-toggle-group { gap: var(--space-1); }
+  .term-toggle { font-size: var(--text-xs); padding: var(--space-2) var(--space-3); }
+  .term-row { flex-direction: column; gap: var(--space-2); }
+  .term-value { text-align: left; }
+  .comp-table { font-size: 11px; }
+  .comp-table th, .comp-table td { padding: var(--space-2) var(--space-3); }
+}
+
+@media (min-width: 768px) {
+  .mobile-menu { display: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════════ */
+.text-primary { color: var(--color-primary); }
+.text-muted { color: var(--color-text-muted); }
+.text-gold { color: var(--color-primary); }
+.fw-700 { font-weight: 700; }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.flex { display: flex; } .items-center { align-items: center; }
+.gap-2 { gap: var(--space-2); } .gap-3 { gap: var(--space-3); } .gap-4 { gap: var(--space-4); }
+.w-full { width: 100%; }
+.divider { height: 1px; background: var(--color-divider); margin: var(--space-8) 0; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.05em;
+  padding: 3px 10px; border-radius: var(--radius-full);
+}
+.tag-blue { color: var(--color-accent); background: var(--color-accent-dim); }
+.tag-green { color: var(--color-success); background: var(--color-success-dim); }
+.tag-gold { color: var(--color-primary); background: var(--color-primary-dim); }
+.fade-in {
+  opacity: 0;
+  animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* CONFETTI */
+.confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+.confetti-particle {
+  position: absolute; top: -10px;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  animation: confettiFall var(--duration) ease-in forwards;
+}
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(var(--spin)); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-noise"></div>
+<div class="bg-glow"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- TOP NAV -->
+<nav class="topnav" id="topNav">
+  <div class="nav-logo" onclick="navigate('overview')" style="cursor:pointer;">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="R.E.A.L. Holdings Logo">
+      <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.12"/>
+      <path d="M8 8h7c2.5 0 4.5 2 4.5 4.5S17.5 17 15 17h-3v7H8V8z" fill="currentColor"/>
+      <path d="M12 17l5.5 7H14l-5-6.8" fill="currentColor" opacity="0.7"/>
+      <circle cx="24" cy="9" r="3" fill="currentColor" opacity="0.5"/>
+    </svg>
+    R.E.A.L. Holdings
+    <span class="nav-badge">Confidential</span>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="navigate('overview')" href="#">Overview</a>
+    <a class="nav-link" onclick="navigate('portfolio')" href="#">Portfolio</a>
+    <a class="nav-link" onclick="navigate('financials')" href="#">Financials</a>
+    <a class="nav-link" onclick="navigate('returns')" href="#">Returns</a>
+    <a class="nav-link" onclick="navigate('grants')" href="#">Grants</a>
+    <a class="nav-link" onclick="navigate('termsheet')" href="#">Term Sheet</a>
+    <a class="nav-link" onclick="navigate('team')" href="#">Team</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-ghost" data-theme-toggle aria-label="Toggle theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="btn-primary" onclick="navigate('termsheet')">
+      <i data-lucide="file-signature" style="width:14px;height:14px;"></i>
+      View Terms
+    </button>
+    <button class="btn-ghost hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <i data-lucide="menu" style="width:20px;height:20px;"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mobile-nav-link" onclick="navigate('overview');toggleMobile()">Overview</a>
+  <a class="mobile-nav-link" onclick="navigate('portfolio');toggleMobile()">Portfolio</a>
+  <a class="mobile-nav-link" onclick="navigate('financials');toggleMobile()">Financials</a>
+  <a class="mobile-nav-link" onclick="navigate('returns');toggleMobile()">Returns</a>
+  <a class="mobile-nav-link" onclick="navigate('grants');toggleMobile()">Grants</a>
+  <a class="mobile-nav-link" onclick="navigate('termsheet');toggleMobile()">Term Sheet</a>
+  <a class="mobile-nav-link" onclick="navigate('team');toggleMobile()">Team</a>
+</div>
+
+<main class="app">
+
+<!-- ═══ OVERVIEW SECTION ═══ -->
+<section class="section active" id="section-overview">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <i data-lucide="lock" style="width:12px;height:12px;"></i>
+      Confidential Investor Document — March 2026
+    </div>
+    <h1 class="hero-title">R.E.A.L. Holdings</h1>
+    <p class="hero-subtitle">Restoring Everyone's Ability to Live</p>
+    <p class="hero-tagline">A vertically integrated AI-powered healthcare, wellness, technology and media platform — 18 revenue pillars, $5.3B+ in identified grant programs, and a clear path to $750M+.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="navigate('termsheet')">
+        <i data-lucide="zap" style="width:14px;height:14px;"></i>
+        See Investment Terms
+      </button>
+      <button class="btn-outline" onclick="navigate('portfolio')">
+        <i data-lucide="briefcase" style="width:14px;height:14px;"></i>
+        Explore Portfolio
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-value">$3M</span>
+        <span class="hero-stat-label">Raise</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">15%</span>
+        <span class="hero-stat-label">Equity</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">18</span>
+        <span class="hero-stat-label">Revenue Pillars</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">$750M+</span>
+        <span class="hero-stat-label">Exit Target</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">37x</span>
+        <span class="hero-stat-label">Return Potential</span>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <i data-lucide="chevron-down" style="width:16px;height:16px;"></i>
+    </div>
+  </div>
+
+  <!-- EXEC SUMMARY -->
+  <div class="content-section">
+    <div class="overview-banner fade-in">
+      <div class="section-eyebrow">Executive Summary</div>
+      <h2 class="section-title" style="max-width:700px;">One investment. Fifteen companies. A platform built to become the operating system of outpatient healthcare.</h2>
+      <p class="section-desc" style="max-width:680px; margin-top: var(--space-4);">
+        R.E.A.L. Holdings LLC is raising <strong>$3,000,000 for 15% equity</strong> — deeply discounted from the $46.7M implied valuation validated by a competing VC offer (Silver Arch, $7M for 15% equity). This capital deploys across 18 revenue-generating business lines: physical therapy clinic expansion, AI healthcare SaaS, pharmacy routing intelligence, premium spirits, live commerce, streaming media, construction technology, wellness brands, and federal grant capture across all 50 states.
+      </p>
+      <div class="overview-kpi-grid">
+        <div class="kpi-card fade-in stagger-1">
+          <span class="kpi-value">$20M</span>
+          <span class="kpi-label">Pre-Money Valuation</span>
+        </div>
+        <div class="kpi-card fade-in stagger-2">
+          <span class="kpi-value">$46.7M</span>
+          <span class="kpi-label">Competing Offer Valuation</span>
+        </div>
+        <div class="kpi-card fade-in stagger-3">
+          <span class="kpi-value">50+</span>
+          <span class="kpi-label">Live Websites</span>
+        </div>
+        <div class="kpi-card fade-in stagger-4">
+          <span class="kpi-value">$5.3B+</span>
+          <span class="kpi-label">Grant Pool Identified</span>
+        </div>
+        <div class="kpi-card fade-in stagger-5">
+          <span class="kpi-value">445</span>
+          <span class="kpi-label">Grant Programs Mapped</span>
+        </div>
+        <div class="kpi-card fade-in" style="animation-delay:0.3s;">
+          <span class="kpi-value">$1.2–2.5B</span>
+          <span class="kpi-label">10-Year Exit Range</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE OF FUNDS -->
+    <div class="section-header mt-8">
+      <div class="section-eyebrow">Capital Allocation</div>
+      <h2 class="section-title">Where Every Dollar Goes</h2>
+    </div>
+
+    <div class="chart-container fade-in">
+      <div class="chart-title">$3,000,000 Use of Funds</div>
+      <div class="chart-wrap">
+        <canvas id="fundsChart"></canvas>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-6">
+      <div class="card fade-in stagger-1">
+        <div class="section-eyebrow" style="margin-bottom:var(--space-4);">Fund Allocation Detail</div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">R.E.A.L. PT — 10+ Clinics</span><span class="margin-pct">$1.2M</span></div>
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">Technology Platforms</span><span class="margin-pct">$300K</span></div>
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">Streaming & Media Network</span><span class="margin-pct">$250K</span></div>
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">901 Floyd St Facility</span><span class="margin-pct">$200K</span></div>
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">Facility Buildout & Infra</span><span class="margin-pct">$200K</span></div>
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">Working Capital Reserve</span><span class="margin-pct">$295K</span></div>
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">Pure Defense Acquisition</span><span class="margin-pct">$135K</span></div>
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">Eye Care Licensing</span><span class="margin-pct">$105K</span></div>
+          <div class="margin-item"><span style="font-size:var(--text-sm);font-weight:600;">R.E.A.L. Fresh / Global Menu</span><span class="margin-pct">$100K</span></div>
+          <div class="margin-item" style="border-bottom:none;"><span style="font-size:var(--text-sm);font-weight:600;">Salaries (6 Months)</span><span class="margin-pct">$150K</span></div>
+        </div>
+      </div>
+      <div class="card card-gold fade-in stagger-2">
+        <div class="section-eyebrow" style="margin-bottom:var(--space-4);">Why This Valuation</div>
+        <div class="alert alert-gold" style="margin-bottom:var(--space-4);">
+          <i data-lucide="trending-up" class="alert-icon" style="width:18px;height:18px;"></i>
+          <div>
+            <div class="alert-title">$46.7M Competing Offer Declined</div>
+            Silver Arch Capital offered $7M for 15% equity — a $46.7M pre-money valuation. Jonathan Swistock declined for a strategic partner who brings real estate and construction financing expertise.
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+          <div class="pillar-item" style="padding:var(--space-3);">
+            <div class="pillar-icon"><i data-lucide="building" style="width:18px;height:18px;"></i></div>
+            <div><div class="pillar-name">Clopton Brings CRE Expertise</div><div class="pillar-desc">Every clinic = lease deal. Every construction project = loan. 901 Floyd St = refi candidate.</div></div>
+          </div>
+          <div class="pillar-item" style="padding:var(--space-3);">
+            <div class="pillar-icon"><i data-lucide="shield" style="width:18px;height:18px;"></i></div>
+            <div><div class="pillar-name">Founder Retains Control</div><div class="pillar-desc">No board seat pressure, no institutional exit timeline, no founder dilution of vision.</div></div>
+          </div>
+          <div class="pillar-item" style="padding:var(--space-3);">
+            <div class="pillar-icon"><i data-lucide="dollar-sign" style="width:18px;height:18px;"></i></div>
+            <div><div class="pillar-name">57% Discount to Competing Offer</div><div class="pillar-desc">$20M pre-money vs. $46.7M — entering at the lowest possible basis before national scale.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18 REVENUE PILLARS -->
+    <div class="section-header mt-8">
+      <div class="section-eyebrow">Revenue Architecture</div>
+      <h2 class="section-title">18 Revenue Pillars</h2>
+      <p class="section-desc">Unlike traditional single-product startups, R.E.A.L. Holdings deploys capital across 18 simultaneous revenue-generating business lines — each compounding value independently while strengthening every other.</p>
+    </div>
+    <div class="grid-3" id="pillarsGrid"></div>
+
+  </div>
+</section>
+
+<!-- ═══ PORTFOLIO SECTION ═══ -->
+<section class="section" id="section-portfolio">
+  <div class="content-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Asset Portfolio</div>
+      <h2 class="section-title">15% Ownership Across<br>Every Company</h2>
+      <p class="section-desc">Your $3M buys a 15% stake in the entire R.E.A.L. ecosystem — not just a single bet.</p>
+    </div>
+
+    <!-- PT ENGINE CALLOUT -->
+    <div class="card card-gold mb-8 fade-in">
+      <div style="display:grid;grid-template-columns:1fr auto;gap:var(--space-6);align-items:start;">
+        <div>
+          <span class="tag tag-gold" style="margin-bottom:var(--space-3);">Flagship Asset</span>
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-3);">R.E.A.L. PT — The Revenue Engine</h3>
+          <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.7;max-width:600px;">
+            R.E.A.L. PT is not a clinic network. It's an AI-powered operating system for outpatient care that <em>proves itself through clinics</em>. Every patient encounter is a demo. Every clinic is a proof point for enterprise licensing. Every dollar saved is a pharma data case study.
+          </p>
+        </div>
+        <div style="text-align:right;min-width:160px;">
+          <div style="font-family:var(--font-display);font-size:var(--text-xl);color:var(--color-primary);line-height:1;">39</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.08em;">Revenue Streams<br>per Location</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div style="overflow-x:auto;">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Business Model</th>
+              <th>Revenue Streams</th>
+              <th>EBITDA Margin</th>
+              <th class="highlight-col">R.E.A.L. Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="label-col">Traditional PT Clinic</td><td>3–5</td><td>18–25%</td><td class="highlight-col">—</td></tr>
+            <tr><td class="label-col">Wellness Center</td><td>5–8</td><td>20–28%</td><td class="highlight-col">—</td></tr>
+            <tr><td class="label-col">PE-Backed PT Roll-Up</td><td>4–6</td><td>22–28%</td><td class="highlight-col">—</td></tr>
+            <tr><td class="label-col" style="color:var(--color-primary);font-weight:700;">R.E.A.L. PT & Wellness</td><td class="strong-num">39</td><td class="strong-num">48–54%</td><td class="highlight-col strong-num">+$3.2–3.8M EBITDA at Phase 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO GRID -->
+    <div class="grid-3" id="portfolioGrid"></div>
+
+  </div>
+</section>
+
+<!-- ═══ FINANCIALS SECTION ═══ -->
+<section class="section" id="section-financials">
+  <div class="content-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Financial Projections</div>
+      <h2 class="section-title">Revenue Trajectory<br>to $1.2–2.5 Billion</h2>
+    </div>
+
+    <!-- REVENUE CHART -->
+    <div class="chart-container fade-in">
+      <div class="chart-title">Revenue Projection — Year 1 to 10-Year Exit</div>
+      <div class="chart-wrap">
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </div>
+
+    <!-- REVENUE TABLE -->
+    <div class="card fade-in mt-6">
+      <div style="overflow-x:auto;">
+        <table class="revenue-table">
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Revenue Range</th>
+              <th>Key Drivers</th>
+              <th>EBITDA Margin</th>
+              <th>Scale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="year-tag y1">Year 1</span></td>
+              <td style="font-family:var(--font-display);color:var(--color-primary);font-size:var(--text-lg);">$5–8.4M</td>
+              <td style="font-size:var(--text-xs);color:var(--color-text-muted);">Flagship clinic, Clinix AI launch, Pure Defense DTC</td>
+              <td>10–46%</td>
+              <td><div class="revenue-bar-wrap"><div class="revenue-bar" style="width:4%;"></div></div></td>
+            </tr>
+            <tr>
+              <td><span class="year-tag y2">Year 2</span></td>
+              <td style="font-family:var(--font-display);color:var(--color-primary);font-size:var(--text-lg);">$27–59M</td>
+              <td style="font-size:var(--text-xs);color:var(--color-text-muted);">Multi-state clinics, SmartScan at scale, Clinix AI licensing, Ancient Proof distribution</td>
+              <td>44–58%</td>
+              <td><div class="revenue-bar-wrap"><div class="revenue-bar" style="width:25%;"></div></div></td>
+            </tr>
+            <tr>
+              <td><span class="year-tag y3">Year 3</span></td>
+              <td style="font-family:var(--font-display);color:var(--color-primary);font-size:var(--text-lg);">$74–213M</td>
+              <td style="font-size:var(--text-xs);color:var(--color-text-muted);">National expansion, enterprise licensing, RWE data, pharmacy routing at scale</td>
+              <td>59–62%</td>
+              <td><div class="revenue-bar-wrap"><div class="revenue-bar" style="width:55%;"></div></div></td>
+            </tr>
+            <tr>
+              <td><span class="year-tag y10">10-Year</span></td>
+              <td style="font-family:var(--font-display);color:var(--color-primary);font-size:var(--text-lg);">$1.2–2.5B</td>
+              <td style="font-size:var(--text-xs);color:var(--color-text-muted);">Full ecosystem at scale. Comparables: Oscar Health $7.7B, Devoted Health $12.6B</td>
+              <td>60%+</td>
+              <td><div class="revenue-bar-wrap"><div class="revenue-bar" style="width:100%;"></div></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CLINIX AI DETAIL -->
+    <div class="grid-2 mt-8">
+      <div class="card fade-in stagger-1">
+        <div class="section-eyebrow" style="margin-bottom:var(--space-4);">Clinix AI — 99% Gross Margin</div>
+        <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-4);">The High-Margin Technology Spine</h3>
+        <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+          <div class="margin-item">
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:600;">50-Clinic Network</div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Annual commission revenue</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="margin-pct">$750K–$1M</div>
+              <div style="font-size:var(--text-xs);color:var(--color-success);">~99% gross margin</div>
+            </div>
+          </div>
+          <div class="margin-item">
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:600;">100-Clinic Network</div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Annual commission revenue</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="margin-pct">$1.74M–$4.28M</div>
+              <div style="font-size:var(--text-xs);color:var(--color-success);">~99% gross margin</div>
+            </div>
+          </div>
+          <div class="margin-item" style="border-bottom:none;">
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:600;">Pharmacy Routing Ceiling</div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);">100 clinics × $400M/yr Rx</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="margin-pct">$20M+/yr</div>
+              <div style="font-size:var(--text-xs);color:var(--color-success);">60–70% gross margin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card fade-in stagger-2">
+        <div class="section-eyebrow" style="margin-bottom:var(--space-4);">Enterprise Pipeline</div>
+        <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-4);">Target Health System Revenue</h3>
+        <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+          <div class="margin-item">
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:600;">Owensboro Health System</div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Regional anchor — 10% of $1–1.6B book</div>
+            </div>
+            <div class="margin-pct">$5M/yr</div>
+          </div>
+          <div class="margin-item">
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:600;">HCA Healthcare</div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);">2–5% of $75.6B outpatient book</div>
+            </div>
+            <div class="margin-pct">$75–190M/yr</div>
+          </div>
+          <div class="margin-item" style="border-bottom:none;">
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:600;">UPMC</div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);">2% of $32–34B book</div>
+            </div>
+            <div class="margin-pct">$32–34M/yr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVENUE CATEGORY CHART -->
+    <div class="chart-container fade-in mt-8">
+      <div class="chart-title">Year 1 Flagship — 8 Revenue Category Breakdown</div>
+      <div class="chart-wrap">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ RETURNS SECTION ═══ -->
+<section class="section" id="section-returns">
+  <div class="content-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Investor Returns</div>
+      <h2 class="section-title">How Clopton Capital<br>Gets Its Money Back</h2>
+      <p class="section-desc">Five distinct pathways to capital recovery and return — no single point of failure.</p>
+    </div>
+
+    <!-- 5 PATHS -->
+    <div class="grid-2 mb-8">
+      <div class="card fade-in stagger-1">
+        <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
+          <div style="width:40px;height:40px;border-radius:var(--radius-full);background:var(--color-primary-dim);display:flex;align-items:center;justify-content:center;color:var(--color-primary);font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;">1</div>
+          <div style="font-family:var(--font-display);font-size:var(--text-lg);">Pro-Rata Distributions</div>
+        </div>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.6;">15% of all Board-approved distributions from 18 cash-flowing revenue pillars. Target: distributions begin within 12–18 months of capital deployment.</p>
+        <div style="margin-top:var(--space-4);padding:var(--space-3);background:var(--color-primary-dim);border-radius:var(--radius-md);">
+          <span style="font-size:var(--text-xs);color:var(--color-primary);font-weight:700;">Year 1 Revenue Base: $5–8.4M → 15% share: $750K–$1.26M/yr</span>
+        </div>
+      </div>
+      <div class="card fade-in stagger-2">
+        <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
+          <div style="width:40px;height:40px;border-radius:var(--radius-full);background:var(--color-accent-dim);display:flex;align-items:center;justify-content:center;color:var(--color-accent);font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;">2</div>
+          <div style="font-family:var(--font-display);font-size:var(--text-lg);">Non-Dilutive Grant Capital</div>
+        </div>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.6;">445 grant programs across all 50 states, $5.3B+ total pools. Every grant dollar increases enterprise value <em>without diluting Clopton's 15%</em>.</p>
+        <div style="margin-top:var(--space-4);padding:var(--space-3);background:var(--color-accent-dim);border-radius:var(--radius-md);">
+          <span style="font-size:var(--text-xs);color:var(--color-accent);font-weight:700;">Near-term: RCORP ($750K), MP3 ($13M), ARC ARISE ($10M)</span>
+        </div>
+      </div>
+      <div class="card fade-in stagger-3">
+        <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
+          <div style="width:40px;height:40px;border-radius:var(--radius-full);background:rgba(232,140,53,0.15);display:flex;align-items:center;justify-content:center;color:var(--color-orange);font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;">3</div>
+          <div style="font-family:var(--font-display);font-size:var(--text-lg);">Real Estate Appreciation</div>
+        </div>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.6;">901 Floyd St: $600K acquisition, $2.5M existing infrastructure, $3M+ immediate value. Multi-state clinic build-outs create leasehold value Clopton Capital can directly finance.</p>
+        <div style="margin-top:var(--space-4);padding:var(--space-3);background:rgba(232,140,53,0.1);border-radius:var(--radius-md);">
+          <span style="font-size:var(--text-xs);color:var(--color-orange);font-weight:700;">Day-1 Paper Equity: $2.5M infrastructure on a $600K buy-in</span>
+        </div>
+      </div>
+      <div class="card fade-in stagger-4">
+        <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
+          <div style="width:40px;height:40px;border-radius:var(--radius-full);background:var(--color-success-dim);display:flex;align-items:center;justify-content:center;color:var(--color-success);font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;">4</div>
+          <div style="font-family:var(--font-display);font-size:var(--text-lg);">Equity Appreciation</div>
+        </div>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.6;">Phase 1 ($20M) → Phase 2 ($30–50M) → Phase 3 (national) → Phase 4 ($750M+). 15% at $750M = $112.5M. Anti-dilution protection on all future rounds.</p>
+        <div style="margin-top:var(--space-4);padding:var(--space-3);background:var(--color-success-dim);border-radius:var(--radius-md);">
+          <span style="font-size:var(--text-xs);color:var(--color-success);font-weight:700;">37x return on $3M → $112.5M+ at $750M+ valuation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYBACK TIMELINE -->
+    <div class="section-header">
+      <div class="section-eyebrow">Return Timeline</div>
+      <h2 class="section-title">Milestone by Milestone</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="returns-timeline fade-in">
+        <div class="returns-item">
+          <div class="returns-content">
+            <div class="returns-header">
+              <span class="returns-period">Months 0–6</span>
+              <span class="returns-multiple" style="font-size:var(--text-base);">Capital Deployed</span>
+            </div>
+            <p class="returns-desc">10+ R.E.A.L. PT clinics opening. 901 Floyd St acquired. Pure Defense, Eye Care, R.E.A.L. Fresh operational. Grant applications submitted. <span class="returns-value">Asset acquisition phase — investment at work.</span></p>
+          </div>
+        </div>
+        <div class="returns-item">
+          <div class="returns-content">
+            <div class="returns-header">
+              <span class="returns-period">Months 6–12</span>
+              <span class="returns-multiple" style="font-size:var(--text-base);">Revenue Starts</span>
+            </div>
+            <p class="returns-desc">Clinics generating patient revenue. R.E.A.L.Mart, SmartScan, R.E.A.L.AI producing cash flow. First grant awards received. Extraction lab operational. <span class="returns-value">First distributions possible.</span></p>
+          </div>
+        </div>
+        <div class="returns-item">
+          <div class="returns-content">
+            <div class="returns-header">
+              <span class="returns-period">Months 12–18</span>
+              <span class="returns-multiple" style="color:var(--color-success);">~1x</span>
+            </div>
+            <p class="returns-desc">Multi-state clinics stabilized. Streaming live across all platforms. Clinix AI licensing begins. Construction demo homes complete. <span class="returns-value">First pro-rata distributions: estimated $750K–$1.26M annual base.</span></p>
+          </div>
+        </div>
+        <div class="returns-item">
+          <div class="returns-content">
+            <div class="returns-header">
+              <span class="returns-period">Year 2</span>
+              <span class="returns-multiple">2–5x</span>
+            </div>
+            <p class="returns-desc">Multi-state clinic rollout accelerating. SmartScan at scale. Clinix AI enterprise licensing. Ancient Proof global distribution. Revenue base $27–59M. <span class="returns-value">Clopton's 15%: $4.1M–$8.9M / yr</span></p>
+          </div>
+        </div>
+        <div class="returns-item">
+          <div class="returns-content">
+            <div class="returns-header">
+              <span class="returns-period">Year 3</span>
+              <span class="returns-multiple" style="color:var(--color-primary);">5–10x</span>
+            </div>
+            <p class="returns-desc">National expansion. RWE data licensing active. Enterprise healthcare partnerships. Revenue $74–213M. <span class="returns-value">Clopton's 15%: $11.1M–$32M/yr</span></p>
+          </div>
+        </div>
+        <div class="returns-item">
+          <div class="returns-content">
+            <div class="returns-header">
+              <span class="returns-period">Years 5–10</span>
+              <span class="returns-multiple" style="font-size:var(--text-2xl);">37x+</span>
+            </div>
+            <p class="returns-desc">Full ecosystem at scale. Secondary sales, strategic acquisitions, or full platform exit. <span class="returns-value">15% equity at $750M+ = $112.5M+</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ROI CALCULATOR -->
+      <div class="card card-gold fade-in stagger-2" style="align-self:start;position:sticky;top:80px;">
+        <div class="section-eyebrow" style="margin-bottom:var(--space-4);">Return Calculator</div>
+        <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-6);">Model Your Returns</h3>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span class="slider-label">Investment Amount</span>
+            <span class="slider-value" id="investVal">$3,000,000</span>
+          </div>
+          <input type="range" id="investSlider" min="1000000" max="10000000" step="500000" value="3000000" oninput="calcROI()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span class="slider-label">Exit Valuation (Year 7)</span>
+            <span class="slider-value" id="exitVal">$750M</span>
+          </div>
+          <input type="range" id="exitSlider" min="100" max="2500" step="50" value="750" oninput="calcROI()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span class="slider-label">Equity % Retained</span>
+            <span class="slider-value" id="equityVal">15%</span>
+          </div>
+          <input type="range" id="equitySlider" min="10" max="25" step="1" value="15" oninput="calcROI()">
+        </div>
+
+        <div class="scenario-output">
+          <div class="scenario-return" id="roiMultiple">37.5x</div>
+          <div class="scenario-label">Total Return Multiple</div>
+          <div class="scenario-breakdown">
+            <div class="scenario-item">
+              <span class="scenario-item-val" id="roiGross">$112.5M</span>
+              <span class="scenario-item-lbl">Gross Value</span>
+            </div>
+            <div class="scenario-item">
+              <span class="scenario-item-val" id="roiProfit">$109.5M</span>
+              <span class="scenario-item-lbl">Net Profit</span>
+            </div>
+            <div class="scenario-item">
+              <span class="scenario-item-val" id="roiIRR">~48%</span>
+              <span class="scenario-item-lbl">Est. IRR</span>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-4);text-align:center;">For illustrative purposes only. Not a guarantee of returns.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ GRANTS SECTION ═══ -->
+<section class="section" id="section-grants">
+  <div class="content-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Non-Dilutive Capital</div>
+      <h2 class="section-title">$5.3 Billion in Identified<br>Grant Funding</h2>
+      <p class="section-desc">Every dollar of grant funding received increases enterprise value without issuing new equity — directly protecting and enhancing Clopton Capital's 15% ownership position.</p>
+    </div>
+
+    <div class="grid-4 mb-8">
+      <div class="kpi-card fade-in stagger-1"><span class="kpi-value">445</span><span class="kpi-label">Total Programs</span></div>
+      <div class="kpi-card fade-in stagger-2"><span class="kpi-value">119</span><span class="kpi-label">HIGH Priority</span></div>
+      <div class="kpi-card fade-in stagger-3"><span class="kpi-value">43</span><span class="kpi-label">Before June 2026</span></div>
+      <div class="kpi-card fade-in stagger-4"><span class="kpi-value">14</span><span class="kpi-label">Funding Categories</span></div>
+    </div>
+
+    <div class="alert alert-gold mb-8 fade-in">
+      <i data-lucide="shield-check" class="alert-icon" style="width:20px;height:20px;"></i>
+      <div>
+        <div class="alert-title">Grant Capital Does Not Dilute Your Equity</div>
+        R.E.A.L. Holdings has mapped $5.3B+ across 445 programs. Unlike equity rounds, every grant dollar captured increases the valuation of your 15% stake without issuing a single new share.
+      </div>
+    </div>
+
+    <div style="display:grid;gap:var(--space-4);" id="grantsGrid"></div>
+
+  </div>
+</section>
+
+<!-- ═══ TERM SHEET SECTION ═══ -->
+<section class="section" id="section-termsheet">
+  <div class="content-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Investment Terms</div>
+      <h2 class="section-title">Dynamic Term Sheet</h2>
+      <p class="section-desc">Explore the three investment tiers available. All terms are proposed and not binding until definitive agreements are executed.</p>
+    </div>
+
+    <div class="term-toggle-group">
+      <button class="term-toggle active" onclick="selectTerm('standard')">Standard — $3M / 15%</button>
+      <button class="term-toggle" onclick="selectTerm('strategic')">Strategic — $5M / 22%</button>
+      <button class="term-toggle" onclick="selectTerm('lead')">Lead Anchor — $7M / 28%</button>
+    </div>
+
+    <!-- STANDARD PANEL -->
+    <div class="term-panel active" id="term-standard">
+      <div class="grid-2">
+        <div>
+          <div class="term-card">
+            <div class="term-card-header">
+              <i data-lucide="file-text" style="width:20px;height:20px;color:var(--color-primary);"></i>
+              <div class="term-card-title">Core Investment Terms</div>
+            </div>
+            <div class="term-row"><span class="term-label">Investment Amount</span><div class="term-value-block">$3,000,000</div></div>
+            <div class="term-row"><span class="term-label">Equity Granted</span><div class="term-value-block">15% Membership Interest</div></div>
+            <div class="term-row"><span class="term-label">Pre-Money Valuation</span><span class="term-value term-highlight">$20,000,000 <span style="font-size:var(--text-xs);color:var(--color-text-muted);">(vs. $46.7M competing offer)</span></span></div>
+            <div class="term-row"><span class="term-label">Security Type</span><span class="term-value">LLC Membership Units</span></div>
+            <div class="term-row"><span class="term-label">Voting Rights</span><span class="term-value">Non-voting (negotiable)</span></div>
+            <div class="term-row"><span class="term-label">Vesting</span><span class="term-value term-highlight">Fully vested on contribution</span></div>
+            <div class="term-row"><span class="term-label">Governing Law</span><span class="term-value">Commonwealth of Kentucky</span></div>
+          </div>
+          <div class="term-card mt-6">
+            <div class="term-card-header">
+              <i data-lucide="shield" style="width:20px;height:20px;color:var(--color-primary);"></i>
+              <div class="term-card-title">Investor Protections</div>
+            </div>
+            <div class="term-row"><span class="term-label">Anti-Dilution</span><span class="term-value term-highlight">Standard weighted-average</span></div>
+            <div class="term-row"><span class="term-label">Information Rights</span><span class="term-value">Quarterly financials + annual tax docs</span></div>
+            <div class="term-row"><span class="term-label">Transfer Restrictions</span><span class="term-value">ROFR by existing members</span></div>
+            <div class="term-row"><span class="term-label">Pro-Rata Rights</span><span class="term-value term-highlight">Participation in all future rounds</span></div>
+            <div class="term-row"><span class="term-label">Distributions</span><span class="term-value">Pro-rata, Board-approved waterfall</span></div>
+          </div>
+        </div>
+        <div>
+          <!-- CAP TABLE -->
+          <div class="term-card">
+            <div class="term-card-header">
+              <i data-lucide="pie-chart" style="width:20px;height:20px;color:var(--color-primary);"></i>
+              <div class="term-card-title">Post-Investment Cap Table</div>
+            </div>
+            <div style="padding:var(--space-5) var(--space-6);">
+              <div class="cap-row">
+                <div class="cap-avatar" style="background:linear-gradient(135deg,var(--color-primary-dim),rgba(201,162,39,0.3));">JS</div>
+                <div><div class="cap-name">Jonathan Swistock</div><div class="cap-role">Founder & CEO</div></div>
+                <div class="cap-bar-wrap"><div class="cap-bar" style="width:70%;background:var(--color-primary);"></div></div>
+                <div class="cap-equity">70%</div>
+              </div>
+              <div class="cap-row">
+                <div class="cap-avatar" style="background:linear-gradient(135deg,var(--color-accent-dim),rgba(79,152,163,0.3));">JC</div>
+                <div><div class="cap-name">Jake Clopton</div><div class="cap-role">Clopton Capital — Investor</div></div>
+                <div class="cap-bar-wrap"><div class="cap-bar" style="width:15%;background:var(--color-accent);"></div></div>
+                <div class="cap-equity" style="color:var(--color-accent);">15%</div>
+              </div>
+              <div class="cap-row">
+                <div class="cap-avatar" style="background:linear-gradient(135deg,rgba(109,170,69,0.2),rgba(109,170,69,0.3));">CM</div>
+                <div><div class="cap-name">Chris Mahaffey</div><div class="cap-role">Equity Partner</div></div>
+                <div class="cap-bar-wrap"><div class="cap-bar" style="width:10%;background:var(--color-success);"></div></div>
+                <div class="cap-equity" style="color:var(--color-success);">10%</div>
+              </div>
+              <div class="cap-row" style="border-bottom:none;">
+                <div class="cap-avatar" style="background:linear-gradient(135deg,rgba(232,140,53,0.2),rgba(232,140,53,0.3));">CH</div>
+                <div><div class="cap-name">Dr. Clifton Hughes</div><div class="cap-role">Strategic Advisor (ASY)</div></div>
+                <div class="cap-bar-wrap"><div class="cap-bar" style="width:5%;background:var(--color-orange);"></div></div>
+                <div class="cap-equity" style="color:var(--color-orange);">5%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART -->
+          <div class="chart-container mt-6">
+            <div class="chart-title" style="font-size:var(--text-base);">Cap Table Visualization</div>
+            <div class="chart-wrap" style="height:220px;">
+              <canvas id="capTableChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEXT STEPS -->
+      <div class="card card-gold mt-8 fade-in">
+        <div class="section-eyebrow" style="margin-bottom:var(--space-4);">Conditions & Next Steps</div>
+        <div class="grid-2" style="gap:var(--space-4);">
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+            <div class="pillar-item" style="padding:var(--space-3);">
+              <div class="pillar-icon"><i data-lucide="search" style="width:16px;height:16px;"></i></div>
+              <div><div class="pillar-name">1. Mutual Due Diligence</div><div class="pillar-desc">Both parties complete financial, legal, and operational review</div></div>
+            </div>
+            <div class="pillar-item" style="padding:var(--space-3);">
+              <div class="pillar-icon"><i data-lucide="file-signature" style="width:16px;height:16px;"></i></div>
+              <div><div class="pillar-name">2. Definitive Operating Agreement</div><div class="pillar-desc">Legal counsel for both parties execute formal documentation</div></div>
+            </div>
+            <div class="pillar-item" style="padding:var(--space-3);">
+              <div class="pillar-icon"><i data-lucide="shield-check" style="width:16px;height:16px;"></i></div>
+              <div><div class="pillar-name">3. Securities Compliance Review</div><div class="pillar-desc">Reg D exemption or applicable federal/state exemption verification</div></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+            <div class="pillar-item" style="padding:var(--space-3);">
+              <div class="pillar-icon"><i data-lucide="landmark" style="width:16px;height:16px;"></i></div>
+              <div><div class="pillar-name">4. Member Approval</div><div class="pillar-desc">Formal member admission per Operating Agreement terms</div></div>
+            </div>
+            <div class="pillar-item" style="padding:var(--space-3);">
+              <div class="pillar-icon"><i data-lucide="send" style="width:16px;height:16px;"></i></div>
+              <div><div class="pillar-name">5. Capital Wire</div><div class="pillar-desc">$3,000,000 contributed to R.E.A.L. Holdings LLC designated account</div></div>
+            </div>
+            <div style="padding:var(--space-3);">
+              <button class="btn-primary w-full" style="justify-content:center;" onclick="fireCelebration()">
+                <i data-lucide="zap" style="width:14px;height:14px;"></i>
+                Indicate Interest — Let's Build This
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRATEGIC PANEL -->
+    <div class="term-panel" id="term-strategic">
+      <div class="grid-2">
+        <div>
+          <div class="term-card">
+            <div class="term-card-header">
+              <i data-lucide="star" style="width:20px;height:20px;color:var(--color-primary);"></i>
+              <div class="term-card-title">Strategic Partner Terms</div>
+            </div>
+            <div class="term-row"><span class="term-label">Investment Amount</span><div class="term-value-block">$5,000,000</div></div>
+            <div class="term-row"><span class="term-label">Equity Granted</span><div class="term-value-block">22% Membership Interest</div></div>
+            <div class="term-row"><span class="term-label">Pre-Money Valuation</span><span class="term-value term-highlight">$22,727,273</span></div>
+            <div class="term-row"><span class="term-label">Board Observer Seat</span><span class="term-value term-highlight">Included</span></div>
+            <div class="term-row"><span class="term-label">Enhanced Info Rights</span><span class="term-value">Monthly reporting + dashboard access</span></div>
+            <div class="term-row"><span class="term-label">CRE Advisory Role</span><span class="term-value term-highlight">Formalized commercial RE partnership</span></div>
+            <div class="term-row"><span class="term-label">Vesting</span><span class="term-value">Fully vested on contribution</span></div>
+            <div class="term-row"><span class="term-label">Anti-Dilution</span><span class="term-value term-highlight">Enhanced full-ratchet on down rounds</span></div>
+          </div>
+          <div class="alert alert-gold mt-6">
+            <i data-lucide="trending-up" class="alert-icon" style="width:18px;height:18px;"></i>
+            <div>
+              <div class="alert-title">Strategic Upside: $165M+ at $750M Exit</div>
+              22% at $750M = $165M gross return — a 33x multiple on $5M invested. Additional upside through formalized CRE deal flow from 10+ clinic locations and 901 Floyd Street.
+            </div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Strategic Cap Table (22%)</div>
+          <div class="chart-wrap" style="height:220px;">
+            <canvas id="capTableChart2"></canvas>
+          </div>
+          <div style="padding:var(--space-4);">
+            <div class="scenario-output" style="padding:var(--space-6);">
+              <div class="scenario-return" style="font-size:var(--text-2xl);">$165M+</div>
+              <div class="scenario-label">Gross value at $750M exit</div>
+              <div class="scenario-breakdown" style="margin-top:var(--space-4);">
+                <div class="scenario-item"><span class="scenario-item-val">33x</span><span class="scenario-item-lbl">Multiple</span></div>
+                <div class="scenario-item"><span class="scenario-item-val">$160M+</span><span class="scenario-item-lbl">Net Profit</span></div>
+                <div class="scenario-item"><span class="scenario-item-val">~44%</span><span class="scenario-item-lbl">Est. IRR</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEAD ANCHOR PANEL -->
+    <div class="term-panel" id="term-lead">
+      <div class="grid-2">
+        <div>
+          <div class="term-card" style="border-color:rgba(201,162,39,0.5);background:linear-gradient(135deg,rgba(201,162,39,0.06),transparent);">
+            <div class="term-card-header" style="background:linear-gradient(135deg,rgba(201,162,39,0.15),transparent);">
+              <i data-lucide="crown" style="width:20px;height:20px;color:var(--color-primary);"></i>
+              <div class="term-card-title" style="color:var(--color-primary);">Lead Anchor — Maximum Strategic Value</div>
+            </div>
+            <div class="term-row"><span class="term-label">Investment Amount</span><div class="term-value-block">$7,000,000</div></div>
+            <div class="term-row"><span class="term-label">Equity Granted</span><div class="term-value-block" style="font-size:var(--text-xl);">28% Membership Interest</div></div>
+            <div class="term-row"><span class="term-label">Pre-Money Valuation</span><span class="term-value term-highlight">$25,000,000</span></div>
+            <div class="term-row"><span class="term-label">Board Seat</span><span class="term-value term-highlight">Full Board Seat Included</span></div>
+            <div class="term-row"><span class="term-label">CRE Exclusivity</span><span class="term-value term-highlight">Exclusive CRE partner for all locations</span></div>
+            <div class="term-row"><span class="term-label">Grant Co-Applicant</span><span class="term-value">Named co-applicant on select federal grants</span></div>
+            <div class="term-row"><span class="term-label">Enhanced Anti-Dilution</span><span class="term-value term-highlight">Full-ratchet protection</span></div>
+            <div class="term-row"><span class="term-label">Drag-Along</span><span class="term-value">Participation rights on exit events</span></div>
+          </div>
+          <div style="padding:var(--space-6);background:linear-gradient(135deg,rgba(201,162,39,0.08),transparent);border:1px solid rgba(201,162,39,0.3);border-radius:var(--radius-xl);margin-top:var(--space-6);">
+            <div style="font-family:var(--font-display);font-size:var(--text-xl);color:var(--color-primary);margin-bottom:var(--space-2);">$210M+ at Exit</div>
+            <div style="font-size:var(--text-sm);color:var(--color-text-muted);">28% at $750M exit = $210M gross. A 30x multiple on $7M invested — plus CRE exclusivity across 50+ clinic locations generating deal flow for Clopton Capital's core business.</div>
+          </div>
+        </div>
+        <div>
+          <div class="chart-container">
+            <div class="chart-title">Lead Anchor Cap Table (28%)</div>
+            <div class="chart-wrap" style="height:220px;">
+              <canvas id="capTableChart3"></canvas>
+            </div>
+          </div>
+          <div class="scenario-output mt-6">
+            <div class="scenario-return">30x</div>
+            <div class="scenario-label">Return on $7M Lead Anchor Investment</div>
+            <div class="scenario-breakdown">
+              <div class="scenario-item"><span class="scenario-item-val">$210M+</span><span class="scenario-item-lbl">Gross Value</span></div>
+              <div class="scenario-item"><span class="scenario-item-val">$203M+</span><span class="scenario-item-lbl">Net Profit</span></div>
+              <div class="scenario-item"><span class="scenario-item-val">28%</span><span class="scenario-item-lbl">Equity Stake</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ TEAM SECTION ═══ -->
+<section class="section" id="section-team">
+  <div class="content-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Leadership & Partners</div>
+      <h2 class="section-title">The Team Building<br>the R.E.A.L. Empire</h2>
+    </div>
+
+    <div class="grid-3 mb-10" id="teamGrid"></div>
+
+    <!-- COMPETITIVE MOATS -->
+    <div class="section-header mt-8">
+      <div class="section-eyebrow">Competitive Defensibility</div>
+      <h2 class="section-title">Five Compounding Moats</h2>
+      <p class="section-desc">Unlike most healthcare IT startups, R.E.A.L. operates live clinics generating real proof points — the foundation of every competitive advantage. The combined effect: R.E.A.L. becomes harder to compete with every single month.</p>
+    </div>
+
+    <div class="grid-3 mb-10" id="moatsGrid"></div>
+
+    <!-- FOUNDER NOTE -->
+    <div class="founder-note fade-in">
+      <div class="founder-quote">
+        "I turned down $7 million for 15% because I'd rather build this with someone who has arranged billions in commercial real estate financing and understands the fundamentals of property value creation — than with a boardroom full of venture capitalists who have never walked a job site."
+      </div>
+      <div class="founder-sig">
+        <div class="founder-sig-avatar">JS</div>
+        <div>
+          <div class="founder-sig-name">Jonathan Swistock</div>
+          <div class="founder-sig-title">Founder & CEO — R.E.A.L. Holdings LLC</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<script>
+lucide.createIcons();
+
+// ═══ NAVIGATION ═══
+const sections = ['overview','portfolio','financials','returns','grants','termsheet','team'];
+
+function navigate(id) {
+  sections.forEach(s => {
+    document.getElementById('section-' + s)?.classList.remove('active');
+    document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(l => {
+      if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'"+s+"'")) {
+        l.classList.remove('active');
+      }
+    });
+  });
+  document.getElementById('section-' + id)?.classList.add('active');
+  document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(l => {
+    if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'"+id+"'")) {
+      l.classList.add('active');
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'financials') setTimeout(initCharts, 200);
+  if (id === 'termsheet') setTimeout(initCapCharts, 200);
+  if (id === 'overview') setTimeout(initFundsChart, 200);
+}
+
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Theme toggle
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = 'dark';
+  r.setAttribute('data-theme', d);
+  t && t.addEventListener('click', () => {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    t.innerHTML = d === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  });
+})();
+
+// ═══ TERM SHEET TOGGLES ═══
+function selectTerm(id) {
+  document.querySelectorAll('.term-toggle').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.term-panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('term-' + id)?.classList.add('active');
+  setTimeout(initCapCharts, 200);
+}
+
+// ═══ ROI CALCULATOR ═══
+function calcROI() {
+  const invest = parseInt(document.getElementById('investSlider').value);
+  const exit = parseInt(document.getElementById('exitSlider').value) * 1e6;
+  const equity = parseInt(document.getElementById('equitySlider').value) / 100;
+
+  document.getElementById('investVal').textContent = '$' + (invest/1e6).toFixed(1) + 'M';
+  document.getElementById('exitVal').textContent = '$' + (exit/1e6).toFixed(0) + 'M';
+  document.getElementById('equityVal').textContent = (equity*100) + '%';
+
+  const gross = exit * equity;
+  const profit = gross - invest;
+  const multiple = gross / invest;
+  const years = 7;
+  const irr = (Math.pow(gross / invest, 1/years) - 1) * 100;
+
+  document.getElementById('roiMultiple').textContent = multiple.toFixed(1) + 'x';
+  document.getElementById('roiGross').textContent = '$' + (gross/1e6).toFixed(1) + 'M';
+  document.getElementById('roiProfit').textContent = '$' + (profit/1e6).toFixed(1) + 'M';
+  document.getElementById('roiIRR').textContent = '~' + irr.toFixed(0) + '%';
+}
+
+// ═══ PILLARS DATA ═══
+const pillars = [
+  { icon: 'activity', name: 'R.E.A.L. PT Clinics', desc: '10+ opening locations, operator-equity model, 48–54% EBITDA' },
+  { icon: 'heart-pulse', name: 'Wellness Brands B2B/DTC', desc: 'HBOT, Cryo, Stem Cell, Red Light, IV, PEMF, Compression' },
+  { icon: 'package', name: 'Wellness Equipment Resale', desc: 'B2B wholesale of clinical equipment to gyms, clinics, wellness centers' },
+  { icon: 'shield', name: 'Pure Defense First Aid', desc: 'FDA-registered, USPTO #2711840 — DTC & wholesale' },
+  { icon: 'eye', name: 'Eye Care Products', desc: 'Licensed Bio-Logic Aqua distribution — Nature\'s Tears EyeMist' },
+  { icon: 'tv', name: 'Streaming Media Network', desc: '6 channels × 24/7 = 36,792 hrs/yr via On The Marc TV' },
+  { icon: 'shopping-cart', name: 'R.E.A.L.Mart E-Commerce', desc: 'P2P marketplace, Prime Elite, live QVC-style commerce' },
+  { icon: 'dollar-sign', name: 'Federal & State Grants', desc: '$5.3B+ pipeline, 445 programs, non-dilutive capital' },
+  { icon: 'code', name: 'R.E.A.L.AI Platform', desc: '$900–$12K projects + $350/mo retainers, launched March 2026' },
+  { icon: 'warehouse', name: 'Real Estate & Extraction', desc: '901 Floyd St: data center, plant extraction, iO2 bottling' },
+  { icon: 'scan', name: 'R.E.A.L. SmartScan AI', desc: 'AI price comparison, direct commerce, $36.1M/mo projected at scale' },
+  { icon: 'stethoscope', name: 'Clinix AI Healthcare SaaS', desc: '$500–$2K/mo per clinic + enterprise licensing at 99% gross margin' },
+  { icon: 'pill', name: 'R.E.A.L.Cost Plus Rx', desc: 'Pharmacy routing intelligence — $20M/yr ceiling at 100-clinic network' },
+  { icon: 'hard-hat', name: 'Construction / Theis Panels', desc: 'Cat 5 hurricane-rated homes, 60% faster build, BST Coalition' },
+  { icon: 'database', name: 'RWE Data Licensing', desc: 'Pharma real-world evidence — $2–5M per licensing agreement' },
+  { icon: 'wine', name: 'Ancient Proof Spirits', desc: 'World\'s first premium ginseng whiskey — $100–$500M+ brand value' },
+  { icon: 'leaf', name: 'R.E.A.L. Fresh / Nutrition', desc: 'AI nutrition + vertical farming — $149/mo memberships, Global Menu rights' },
+  { icon: 'droplets', name: 'iO2 Water', desc: 'Reciprocal equity, $60B market, bottling at 901 Floyd St' },
+];
+
+const pillarsGrid = document.getElementById('pillarsGrid');
+pillars.forEach((p, i) => {
+  pillarsGrid.innerHTML += `
+  <div class="pillar-item card fade-in stagger-${(i%5)+1}" style="padding:var(--space-5);">
+    <div class="pillar-icon"><i data-lucide="${p.icon}" style="width:20px;height:20px;"></i></div>
+    <div>
+      <div class="pillar-name">${i+1}. ${p.name}</div>
+      <div class="pillar-desc">${p.desc}</div>
+    </div>
+  </div>`;
+});
+setTimeout(() => lucide.createIcons(), 100);
+
+// ═══ PORTFOLIO DATA ═══
+const portfolio = [
+  { name:'R.E.A.L. PT & Wellness', sector:'Healthcare', sectorClass:'sector-healthcare', desc:'10+ multi-state physical therapy clinics with 39 revenue streams each. Operator-equity model retaining 60–80%.', metrics:[{l:'EBITDA Target',v:'48–54%'},{l:'Locations',v:'10+ Opening'},{l:'Revenue Streams',v:'39'}], revenue:'$2.1–3.45M Y1' },
+  { name:'Clinix AI', sector:'HealthTech SaaS', sectorClass:'sector-tech', desc:'AI documentation, coding, billing, and population health analytics. Built on Antimatter AI\'s quantum/AI infrastructure.', metrics:[{l:'Gross Margin',v:'~99%'},{l:'SaaS',v:'$500–$2K/mo'},{l:'Billing Fee',v:'5% of collections'}], revenue:'$300K–$12M' },
+  { name:'R.E.A.L. SmartScan', sector:'AI Commerce', sectorClass:'sector-commerce', desc:'AI-powered price comparison and direct shopping platform built by Thingk Tangk / Antimatter AI team.', metrics:[{l:'Monthly Rev (scale)',v:'$36.1M'},{l:'Active Users',v:'2.1M+'},{l:'Prime Elite',v:'621K+ subs'}], revenue:'$36.1M/mo (scale)' },
+  { name:'Ancient Proof Spirits', sector:'Spirits', sectorClass:'sector-spirits', desc:'World\'s first premium ginseng-infused whiskey. Ultra-premium positioning, global distributors lined up, $100+ price point.', metrics:[{l:'Y1 Revenue Target',v:'$10–23M'},{l:'Brand Value',v:'$100–500M+'},{l:'Market',v:'$12.3B ginseng'}], revenue:'$10–23M Y1' },
+  { name:'R.E.A.L. Streaming Network', sector:'Media', sectorClass:'sector-media', desc:'6 channels × 24/7 programming capacity via On The Marc TV. Roku, Apple TV, Amazon Fire, Smart TVs, IPTV distribution.', metrics:[{l:'Channels',v:'6 × 24/7'},{l:'Capacity',v:'36,792 hrs/yr'},{l:'Platforms',v:'Roku+AppleTV+Fire'}], revenue:'Ad + Sponsor + Sub' },
+  { name:'901 Floyd St Facility', sector:'Real Estate', sectorClass:'sector-realestate', desc:'80,000 sq ft industrial facility. $600K acquisition, $2.5M existing infrastructure = $3M+ immediate value. Data center, bottling, extraction, HQ.', metrics:[{l:'Acquisition',v:'$600K'},{l:'Existing Infra',v:'$2.5M'},{l:'Day-1 Value',v:'$3M+'}], revenue:'7 Revenue Uses' },
+  { name:'R.E.A.L.Cost Plus Rx', sector:'Pharmacy Tech', sectorClass:'sector-tech', desc:'Pharmacy routing intelligence eliminating PBM markups. Partners: Cost Plus Drugs, CVS Caremark, SmithRx, Amazon Pharmacy.', metrics:[{l:'Fee Rate',v:'5% of Rx spend'},{l:'Scale Ceiling',v:'$20M+/yr'},{l:'Gross Margin',v:'60–70%'}], revenue:'$20M+/yr ceiling' },
+  { name:'R.E.A.L.Mart + Live Commerce', sector:'E-Commerce', sectorClass:'sector-commerce', desc:'Full marketplace, P2P, Prime Elite $9.99/mo, 12,000+ purchases, R.E.A.L.Mart TV QVC-style live commerce.', metrics:[{l:'Purchases',v:'12,000+'},{l:'Prime Elite',v:'$9.99/mo'},{l:'Categories',v:'7 product'}], revenue:'Commerce + Subs' },
+  { name:'iO2 Water', sector:'Water Tech', sectorClass:'sector-tech', desc:'Reciprocal equity arrangement. Bottling operations at 901 Floyd St. $60B global water technology market.', metrics:[{l:'Market Size',v:'$60B global'},{l:'Structure',v:'Reciprocal equity'},{l:'Operations',v:'901 Floyd St'}], revenue:'Equity + Bottling' },
+];
+
+const portfolioGrid = document.getElementById('portfolioGrid');
+portfolio.forEach((p, i) => {
+  portfolioGrid.innerHTML += `
+  <div class="portfolio-card fade-in stagger-${(i%4)+1}">
+    <div class="portfolio-card-header">
+      <span class="portfolio-sector ${p.sectorClass}">${p.sector}</span>
+      <i data-lucide="external-link" style="width:14px;height:14px;color:var(--color-text-faint);"></i>
+    </div>
+    <div class="portfolio-card-body">
+      <div class="portfolio-card-title">${p.name}</div>
+      <div class="portfolio-card-desc">${p.desc}</div>
+      <div class="portfolio-card-metrics">
+        ${p.metrics.map(m=>`<div class="portfolio-metric">${m.l}: <span>${m.v}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="portfolio-card-footer">
+      <span class="portfolio-metric">Revenue Potential</span>
+      <span class="revenue-pill">${p.revenue}</span>
+    </div>
+  </div>`;
+});
+setTimeout(() => lucide.createIcons(), 100);
+
+// ═══ GRANTS DATA ═══
+const grants = [
+  { name:'RCORP-Impact', nofo:'HRSA-26-037', amount:'$750,000', deadline:'May 18, 2026', score:95, pool:75, urgent:false },
+  { name:'Maternal Produce Prescription (MP3)', nofo:'HRSA-26-103', amount:'$13,000,000', deadline:'May 15, 2026', score:94, pool:95, urgent:true },
+  { name:'ARC ARISE Program', nofo:'ARC-ARISE-2026', amount:'$10,000,000', deadline:'May 15, 2026', score:91, pool:90, urgent:true },
+  { name:'Chronic Care Telehealth CoE', nofo:'HRSA-26-077', amount:'$3,800,000', deadline:'Apr 24, 2026', score:88, pool:70, urgent:true },
+  { name:'Rural Health Network Advancement', nofo:'HRSA-26-082', amount:'$500,000', deadline:'Jun 24, 2026', score:93, pool:60, urgent:false },
+  { name:'MAHA ELEVATE / CMS', nofo:'CMS-MAHA-2026', amount:'$3,300,000', deadline:'April 2026', score:85, pool:65, urgent:true },
+  { name:'Telehealth Nutrition Services', nofo:'HRSA-26-076', amount:'$300,000', deadline:'May 6, 2026', score:92, pool:45, urgent:false },
+  { name:'NSF SBIR Phase I & II', nofo:'NSF-SBIR-2026', amount:'$1,250,000', deadline:'Rolling', score:87, pool:80, urgent:false },
+];
+
+const grantsGrid = document.getElementById('grantsGrid');
+grants.forEach((g, i) => {
+  grantsGrid.innerHTML += `
+  <div class="grant-item fade-in stagger-${(i%4)+1}">
+    <div class="grant-header">
+      <div>
+        <div class="grant-name">${g.name}</div>
+        <div class="grant-nofo">${g.nofo}</div>
+      </div>
+      <div class="grant-amount">${g.amount}</div>
+    </div>
+    <div class="grant-footer">
+      <div class="grant-deadline">
+        <i data-lucide="calendar" style="width:12px;height:12px;"></i>
+        ${g.deadline}
+      </div>
+      <span class="grant-score ${g.urgent ? 'score-urgent' : 'score-high'}">${g.urgent ? '🔴 URGENT' : '✓ '} Score: ${g.score}/100</span>
+    </div>
+    <div class="grant-pool-bar"><div class="grant-pool-fill" style="width:${g.pool}%;"></div></div>
+  </div>`;
+});
+setTimeout(() => lucide.createIcons(), 100);
+
+// ═══ TEAM DATA ═══
+const team = [
+  { initials:'JS', name:'Jonathan Swistock', title:'Founder & CEO', desc:'Serial entrepreneur with 18 interconnected business lines, 50+ live websites, and a $5.3B federal grant pipeline built across all 50 states. Declined a $7M offer to build with the right partner.' },
+  { initials:'TB', name:'Travis Basham', title:'Coalition Partner — BST', desc:'Construction and agriculture specialist powering 901 Floyd St acquisition and the Theis hurricane-rated panel home manufacturing operation.' },
+  { initials:'JT', name:'Jason Theis', title:'Construction Technology', desc:'CEO of Theis Industries. Tekton Foam Core + Theis Tekton Skin: Cat 5 hurricane-rated panels, 60% faster than traditional construction, R-40+ thermal performance.' },
+  { initials:'CH', name:'Dr. Clifton Hughes', title:'Strategic Advisor (ASY)', desc:'XPRIZE Healthspan team lead. 5% equity (non-investor). Medical and clinical advisory anchoring the regenerative medicine and healthcare AI strategy.' },
+  { initials:'BO', name:'Ben O\'Leary', title:'Antimatter AI / Thingk Tangk', desc:'Chief Quantum Officer, Nirmata Holdings. Powers R.E.A.L. SmartScan AI and the Clinix AI technology backbone. XPRIZE Healthspan team member.' },
+  { initials:'MB', name:'Marc Beilin', title:'On The Marc TV', desc:'CEO of On The Marc TV. Powers global streaming distribution across Roku, Apple TV, Amazon Fire, Smart TVs, IPTV — activating 36,792 hours of annual R.E.A.L. programming capacity.' },
+];
+
+const teamGrid = document.getElementById('teamGrid');
+team.forEach(t => {
+  teamGrid.innerHTML += `
+  <div class="team-card fade-in">
+    <div class="team-avatar">${t.initials}</div>
+    <div class="team-name">${t.name}</div>
+    <div class="team-title">${t.title}</div>
+    <div class="team-desc">${t.desc}</div>
+  </div>`;
+});
+
+// ═══ MOATS DATA ═══
+const moats = [
+  { icon:'database', num:'01', title:'Data Moat', desc:'Structured outpatient MSK/neuro encounter data — a documented pharma licensing gap. 100 clinics × 2 years = 200,000+ structured encounters. No competitor has this dataset.', badge:'Compounding' },
+  { icon:'cpu', num:'02', title:'Technology Moat', desc:'Clinix AI built on Antimatter AI quantum/AI infrastructure. R.E.A.L.Cost Plus Rx pharmacy routing intelligence. Gets smarter with every encounter through ML feedback loops.', badge:'Exclusive' },
+  { icon:'check-circle', num:'03', title:'Proof-of-Concept Moat', desc:'Live clinic network generating real outcomes data from day one. Every enterprise pitch backed by 6–24 months of documented proof. Competitors cannot replicate without first building clinics.', badge:'Unique' },
+  { icon:'network', num:'04', title:'Network Effects', desc:'More clinics → more data → better AI → more value → more clinics. Pharmacy routing: more volume → better pricing → more patients. Self-reinforcing flywheel.', badge:'Flywheel' },
+  { icon:'handshake', num:'05', title:'Strategic Partnership Moat', desc:'CVS Health Ventures alignment, Antimatter AI technology exclusivity, RRG.bio biologics partnership. Each partnership creates a protective layer unavailable to new entrants.', badge:'Defensible' },
+];
+
+const moatsGrid = document.getElementById('moatsGrid');
+moats.forEach(m => {
+  moatsGrid.innerHTML += `
+  <div class="moat-item fade-in">
+    <div class="moat-number">${m.num}</div>
+    <div class="moat-icon-wrap"><i data-lucide="${m.icon}" style="width:22px;height:22px;"></i></div>
+    <div class="moat-title">${m.title}</div>
+    <div class="moat-desc">${m.desc}</div>
+    <div class="moat-badge"><i data-lucide="shield" style="width:10px;height:10px;"></i>${m.badge}</div>
+  </div>`;
+});
+setTimeout(() => lucide.createIcons(), 100);
+
+// ═══ CHARTS ═══
+const chartDefaults = {
+  color: '#e8e5de',
+  plugins: {
+    legend: { labels: { color: '#8a8780', font: { family:'DM Sans', size:12 } } },
+    tooltip: { backgroundColor:'#1e1b15', titleColor:'#e8e5de', bodyColor:'#8a8780', borderColor:'#333028', borderWidth:1 }
+  }
+};
+
+function initFundsChart() {
+  const c = document.getElementById('fundsChart');
+  if (!c || c._chartInstance) return;
+  const chart = new Chart(c, {
+    type: 'doughnut',
+    data: {
+      labels: ['R.E.A.L. PT Clinics','Tech Platforms','Streaming & Media','901 Floyd St','Facility Buildout','Working Capital','Pure Defense','Eye Care','R.E.A.L. Fresh','Salaries'],
+      datasets: [{
+        data: [1200, 300, 250, 200, 200, 295, 135, 105, 100, 150],
+        backgroundColor: ['#c9a227','#4f98a3','#e88c35','#6daa45','#dd6974','#7a39bb','#5591c7','#bb8b3d','#6daa45','#8a8780'],
+        borderColor: '#111009', borderWidth: 2
+      }]
+    },
+    options: {
+      ...chartDefaults,
+      responsive: true, maintainAspectRatio: false,
+      cutout: '65%',
+      plugins: { ...chartDefaults.plugins, legend: { position:'right', labels: { color:'#8a8780', font:{family:'DM Sans',size:11}, boxWidth:12, padding:16 } } }
+    }
+  });
+  c._chartInstance = chart;
+}
+
+function initCharts() {
+  const rc = document.getElementById('revenueChart');
+  if (rc && !rc._chartInstance) {
+    rc._chartInstance = new Chart(rc, {
+      type: 'bar',
+      data: {
+        labels: ['Year 1 Low','Year 1 High','Year 2 Low','Year 2 High','Year 3 Low','Year 3 High'],
+        datasets: [{
+          label: 'Revenue ($M)',
+          data: [5, 8.4, 27, 59, 74, 213],
+          backgroundColor: ['rgba(201,162,39,0.5)','rgba(201,162,39,0.7)','rgba(79,152,163,0.5)','rgba(79,152,163,0.7)','rgba(109,170,69,0.5)','rgba(109,170,69,0.8)'],
+          borderColor: ['#c9a227','#c9a227','#4f98a3','#4f98a3','#6daa45','#6daa45'],
+          borderWidth: 1, borderRadius: 6
+        }]
+      },
+      options: {
+        ...chartDefaults, responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a8780', font:{family:'DM Sans',size:11} } },
+          y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a8780', font:{family:'DM Sans',size:11}, callback: v => '$' + v + 'M' } }
+        }
+      }
+    });
+  }
+
+  const cc = document.getElementById('categoryChart');
+  if (cc && !cc._chartInstance) {
+    cc._chartInstance = new Chart(cc, {
+      type: 'bar',
+      data: {
+        labels: ['Clinical Core','Advanced Wellness','Regenerative Med','Sports & Pet','Memberships & Subs','Retail & Devices','Tech & SaaS','Mobile & Employer'],
+        datasets: [
+          { label:'Low ($K)', data:[2100,850,890,400,680,750,650,550], backgroundColor:'rgba(201,162,39,0.4)', borderColor:'#c9a227', borderWidth:1, borderRadius:4 },
+          { label:'High ($K)', data:[3450,1800,1950,1000,1450,1550,1750,1100], backgroundColor:'rgba(79,152,163,0.5)', borderColor:'#4f98a3', borderWidth:1, borderRadius:4 }
+        ]
+      },
+      options: {
+        ...chartDefaults, responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { grid:{ color:'rgba(255,255,255,0.03)' }, ticks:{ color:'#8a8780', font:{family:'DM Sans',size:10}, maxRotation:30 } },
+          y: { grid:{ color:'rgba(255,255,255,0.04)' }, ticks:{ color:'#8a8780', font:{family:'DM Sans',size:11}, callback: v => '$'+v+'K' } }
+        }
+      }
+    });
+  }
+}
+
+function capChartData(investorPct, investorLabel, investorColor) {
+  const founderPct = 100 - investorPct - 10 - 5;
+  return {
+    labels: ['Jonathan Swistock', investorLabel, 'Chris Mahaffey', 'Dr. Clifton Hughes'],
+    datasets: [{
+      data: [founderPct, investorPct, 10, 5],
+      backgroundColor: ['rgba(201,162,39,0.7)', investorColor, 'rgba(109,170,69,0.6)', 'rgba(232,140,53,0.6)'],
+      borderColor: '#111009', borderWidth: 2
+    }]
+  };
+}
+
+function initCapCharts() {
+  ['capTableChart','capTableChart2','capTableChart3'].forEach((id, i) => {
+    const c = document.getElementById(id);
+    if (!c) return;
+    if (c._chartInstance) { c._chartInstance.destroy(); c._chartInstance = null; }
+    const pcts = [15, 22, 28];
+    const colors = ['rgba(79,152,163,0.8)','rgba(79,152,163,0.8)','rgba(79,152,163,0.8)'];
+    const labels = ['Clopton Capital (15%)','Clopton Capital (22%)','Clopton Capital (28%)'];
+    c._chartInstance = new Chart(c, {
+      type: 'doughnut',
+      data: capChartData(pcts[i], labels[i], colors[i]),
+      options: {
+        ...chartDefaults, responsive: true, maintainAspectRatio: false, cutout: '60%',
+        plugins: { ...chartDefaults.plugins, legend: { position:'bottom', labels:{ color:'#8a8780', font:{family:'DM Sans',size:11}, boxWidth:12, padding:12 } } }
+      }
+    });
+  });
+}
+
+// ═══ CONFETTI CELEBRATION ═══
+function fireCelebration() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#c9a227','#4f98a3','#6daa45','#e88c35','#dd6974','#ffffff'];
+  for (let i = 0; i < 120; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-particle';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${4+Math.random()*8}px;
+      height: ${4+Math.random()*8}px;
+      border-radius: ${Math.random()>0.5?'50%':'2px'};
+      --duration: ${1.5+Math.random()*2}s;
+      --spin: ${-360+Math.random()*720}deg;
+      animation-delay: ${Math.random()*0.5}s;
+    `;
+    container.appendChild(p);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 3000);
+  alert('🎉 Let\'s build R.E.A.L. together!\n\nContact: Jonathan Swistock, Founder & CEO\nR.E.A.L. Holdings LLC');
+}
+
+// Init funds chart on load
+setTimeout(initFundsChart, 300);
+
+// Stagger animations on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
